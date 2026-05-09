@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>North American Supply Chain Risk Command Center</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="shell header">
+      <div>
+        <p class="eyebrow">Canada - U.S. Freight Intelligence</p>
+        <h1>North American Supply Chain Risk Command Center</h1>
+      </div>
+      <div class="status-pill" id="feedStatus">Connecting</div>
+    </header>
+
+    <main class="shell">
+      <section class="route-builder">
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Route Builder</p>
+              <h2>Enter any source and destination city in Canada or the U.S.</h2>
+            </div>
+            <button id="refreshButton" type="button">Refresh</button>
+          </div>
+          <div class="city-form">
+            <label>Source city
+              <input id="originInput" type="text" value="Toronto" placeholder="Toronto">
+            </label>
+            <label>Destination city
+              <input id="destinationInput" type="text" value="Chicago" placeholder="Chicago">
+            </label>
+            <label>Product
+              <select id="productSelect"></select>
+            </label>
+          </div>
+          <div class="selected-route" id="selectedRoute"></div>
+        </div>
+
+        <aside class="side-panel">
+          <p class="eyebrow">Scenario Controls</p>
+          <label>Extra border delay <span id="borderValue">0 min</span>
+            <input id="borderSlider" type="range" min="0" max="180" value="0" step="5">
+          </label>
+          <label>Fuel shock <span id="fuelValue">0%</span>
+            <input id="fuelSlider" type="range" min="0" max="40" value="0">
+          </label>
+          <label>Weather severity <span id="weatherValue">0</span>
+            <input id="weatherSlider" type="range" min="0" max="60" value="0">
+          </label>
+          <label>Tariff shock <span id="tariffValue">0%</span>
+            <input id="tariffSlider" type="range" min="0" max="25" value="0">
+          </label>
+          <p class="updated-signal" id="updatedSignal">Updated after first load</p>
+        </aside>
+      </section>
+
+      <section class="metrics" id="metrics"></section>
+
+      <section class="two-col">
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Route Analyzer</p>
+              <h2>Selected lane and alternate crossings</h2>
+            </div>
+          </div>
+          <div class="route-list" id="routeList"></div>
+        </div>
+        <div class="panel">
+          <p class="eyebrow">Factor Breakdown</p>
+          <canvas id="factorChart" width="680" height="320"></canvas>
+        </div>
+      </section>
+
+      <section class="three-col">
+        <div class="panel">
+          <p class="eyebrow">Border Monitor</p>
+          <div id="crossingList"></div>
+        </div>
+        <div class="panel">
+          <p class="eyebrow">Live Vessel Intelligence</p>
+          <div id="vesselList"></div>
+        </div>
+        <div class="panel">
+          <p class="eyebrow">Trade Exposure</p>
+          <div id="tradeList"></div>
+        </div>
+      </section>
+
+      <section class="two-col">
+        <div class="panel">
+          <p class="eyebrow">Weather & Disruption Feed</p>
+          <div id="alertList"></div>
+        </div>
+        <div class="panel">
+          <p class="eyebrow">Implementation Roadblocks</p>
+          <div id="roadblocks"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
